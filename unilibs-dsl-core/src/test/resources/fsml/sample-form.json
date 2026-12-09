@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "form": {
+    "id": "csat",
+    "formKey": "csat",
+    "name": "满意度"
+  },
+  "pages": [
+    {
+      "id": "p1",
+      "title": "反馈",
+      "elements": [
+        {
+          "id": "name",
+          "type": "input",
+          "label": "称呼",
+          "required": true,
+          "maxLength": 20
+        },
+        {
+          "id": "score",
+          "type": "rating",
+          "label": "满意度",
+          "required": true,
+          "maximum": 5
+        },
+        {
+          "id": "channel",
+          "type": "single-choice",
+          "label": "渠道",
+          "required": true,
+          "options": [
+            {
+              "value": "app",
+              "label": "App"
+            },
+            {
+              "value": "friend",
+              "label": "朋友推荐"
+            },
+            {
+              "value": "other",
+              "label": "其他"
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "type": "textarea",
+          "label": "说明",
+          "required": true,
+          "maxLength": 200
+        }
+      ]
+    }
+  ],
+  "logic": [
+    {
+      "target": "detail",
+      "visibleWhen": {
+        "elementId": "channel",
+        "op": "eq",
+        "value": "other"
+      }
+    }
+  ]
+}
